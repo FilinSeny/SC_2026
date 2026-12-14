@@ -1,0 +1,5 @@
+processes,threads,iterations,max_abs_difference,pass_1e-6
+1,1,68,0,True
+1,4,68,6.66133814775e-16,True
+2,1,68,7.77156117238e-16,True
+2,4,68,6.66133814775e-16,True
