@@ -1,0 +1,9 @@
+M,N,mpi_processes,openmp_threads_per_process,total_threads,iterations,solver_time_seconds,speedup_vs_seq
+400,600,2,1,2,,,
+400,600,2,2,4,,,
+400,600,2,4,8,,,
+400,600,2,8,16,,,
+800,1200,4,1,4,,,
+800,1200,4,2,8,,,
+800,1200,4,4,16,,,
+800,1200,4,8,32,,,

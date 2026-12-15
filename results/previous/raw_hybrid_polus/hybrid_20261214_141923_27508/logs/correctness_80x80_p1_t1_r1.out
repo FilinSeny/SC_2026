@@ -1,0 +1,61 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1657125: <# this file was automaticly created by mpisubmit.pl script for edu-cmc-skmodel26-618-2-01 #;source /polusfs/setenv/setup.SMPI;#BSUB -n 1;#BSUB -W 00:15;#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.out;#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.err;OMP_NUM_THREADS=1 mpiexec /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/poisson --mode hybrid --M 80 --N 80 --px 1 --py 1 --threads 1 --tol 1e-8 --output /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/csv/correctness_80x80_p1_t1_r1.csv> in cluster <MSUCluster> Done
+
+Job <# this file was automaticly created by mpisubmit.pl script for edu-cmc-skmodel26-618-2-01 #;source /polusfs/setenv/setup.SMPI;#BSUB -n 1;#BSUB -W 00:15;#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.out;#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.err;OMP_NUM_THREADS=1 mpiexec /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/poisson --mode hybrid --M 80 --N 80 --px 1 --py 1 --threads 1 --tol 1e-8 --output /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/csv/correctness_80x80_p1_t1_r1.csv> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Mon Dec 14 14:19:23 2026
+Job was executed on host(s) <polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Mon Dec 14 14:19:24 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus> was used as the working directory.
+Started at Mon Dec 14 14:19:24 2026
+Terminated at Mon Dec 14 14:19:26 2026
+Results reported at Mon Dec 14 14:19:26 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+# this file was automaticly created by mpisubmit.pl script for edu-cmc-skmodel26-618-2-01 #
+source /polusfs/setenv/setup.SMPI
+#BSUB -n 1
+#BSUB -W 00:15
+#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.out
+#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.err
+OMP_NUM_THREADS=1 mpiexec /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/poisson --mode hybrid --M 80 --N 80 --px 1 --py 1 --threads 1 --tol 1e-8 --output /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/csv/correctness_80x80_p1_t1_r1.csv
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   0.51 sec.
+    Max Memory :                                 69 MB
+    Average Memory :                             46.33 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              5
+    Max Threads :                                12
+    Run time :                                   2 sec.
+    Turnaround time :                            3 sec.
+
+The output (if any) follows:
+
+MPI decomposition: 1 x 1
+Rank 0 i=1 j=1 nx=79 ny=79
+Variant: 2
+Grid: 80 x 80
+Mode: hybrid
+MPI ranks: 1
+OpenMP threads per rank: 1
+PCG iterations: 68
+Step norm (E): 7.48532930231e-09
+Relative true residual: 2.63666244383e-11
+Solver time (s): 0.0056712217629
+Converged by step criterion: yes
+CSV: /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/csv/correctness_80x80_p1_t1_r1.csv
+
+
+PS:
+
+Read file </home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_hybrid_polus/run_records/hybrid_20261214_141923_27508/logs/correctness_80x80_p1_t1_r1.err> for stderr output of this job.
+

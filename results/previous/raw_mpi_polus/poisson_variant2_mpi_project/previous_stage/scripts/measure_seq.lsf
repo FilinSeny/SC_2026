@@ -1,0 +1,18 @@
+#!/bin/bash
+#BSUB -J poisson_seq
+#BSUB -q normal
+#BSUB -n 1
+#BSUB -W 00:30
+#BSUB -o seq.%J.out
+#BSUB -e seq.%J.err
+
+set -e
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+for grid in "400 600" "800 1200"; do
+    read M N <<< "$grid"
+    for rep in 1 2 3; do
+        echo "GRID=$M x $N MODE=seq REP=$rep"
+        ./poisson --mode seq --M "$M" --N "$N" --tol 1e-8 --output /dev/null
+    done
+done

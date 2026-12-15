@@ -1,0 +1,20 @@
+#!/bin/bash
+#BSUB -J poisson_mpi_bench
+#BSUB -q normal
+#BSUB -n 32
+#BSUB -W 02:00
+#BSUB -o mpi_benchmark.%J.out
+#BSUB -e mpi_benchmark.%J.err
+set -e
+cd "$LS_SUBCWD"
+export OMP_NUM_THREADS=1
+# Multiple nodes are needed for 32 LSF slots on Polus.
+for test in '400 600 2 1 2' '400 600 4 2 2' '400 600 8 2 4' '400 600 16 4 4' \
+            '800 1200 4 2 2' '800 1200 8 2 4' '800 1200 16 4 4' '800 1200 32 4 8'; do
+    set -- $test
+    M=$1;N=$2;P=$3;PX=$4;PY=$5
+    for rep in 1 2 3; do
+        echo "GRID=$M x $N PROCESSES=$P PX=$PX PY=$PY REP=$rep"
+        mpirun -np "$P" ./poisson --mode mpi --M "$M" --N "$N" --px "$PX" --py "$PY" --tol 1e-8 --output none
+    done
+done

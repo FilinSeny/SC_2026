@@ -1,0 +1,15 @@
+#!/bin/bash
+#BSUB -J poisson_correctness
+#BSUB -q normal
+#BSUB -n 4
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -o correctness.%J.out
+#BSUB -e correctness.%J.err
+module load OpenMPI/4.0.2
+set -e
+cd "$LS_SUBCWD"
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+make
+make test

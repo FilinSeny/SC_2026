@@ -1,0 +1,40 @@
+#!/bin/bash
+#BSUB -J poisson_2nodes
+#BSUB -q normal
+#BSUB -n 32
+#BSUB -R "span[hosts=2]"
+#BSUB -W 00:30
+#BSUB -o mpi_two_nodes.%J.out
+#BSUB -e mpi_two_nodes.%J.err
+
+set -euo pipefail
+cd "${LS_SUBCWD:?LSF must provide LS_SUBCWD}"
+
+module load SpectrumMPI/10.1.0
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+
+if [[ ! -x ./poisson ]]; then
+    echo "ERROR: ./poisson not found or not executable. Compile with SpectrumMPI first." >&2
+    exit 1
+fi
+
+job_id="${LSB_JOBID:-manual}"
+result_dir="results_two_nodes/job_${job_id}"
+mkdir -p "$result_dir"
+
+printf 'Job: %s\n' "$job_id"
+printf 'Allocated LSF hosts (including repetitions per slot):\n%s\n' "${LSB_HOSTS:-unavailable}"
+printf 'Unique hostnames:\n'
+printf '%s\n' "${LSB_HOSTS:-}" | tr ' ' '\n' | grep -v '^$' | sort -u || true
+printf 'Results directory: %s\n' "$result_dir"
+printf 'MPI launcher: %s\n' "$(command -v mpiexec)"
+
+for rep in 1 2 3; do
+    printf '\n=== 800x1200, MPI=32, topology=4x8, repetition=%s ===\n' "$rep"
+    mpiexec -n 32 ./poisson --mode mpi --M 800 --N 1200 \
+      --px 4 --py 8 --tol 1e-8 --output none \
+      > "$result_dir/run_${rep}.out" 2> "$result_dir/run_${rep}.err"
+    cat "$result_dir/run_${rep}.out"
+done
+printf '\nAll three runs finished successfully. Logs: %s\n' "$result_dir"

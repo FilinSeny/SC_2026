@@ -1,0 +1,14 @@
+#!/bin/bash
+#BSUB -J poisson_solution
+#BSUB -q normal
+#BSUB -n 4
+#BSUB -W 00:15
+#BSUB -R "span[hosts=1]"
+#BSUB -o solution.%J.out
+#BSUB -e solution.%J.err
+
+set -e
+export OMP_DYNAMIC=FALSE
+export OMP_NUM_THREADS=4
+./poisson --mode omp --threads 4 --M 80 --N 80 --tol 1e-8 --output solution80.csv
+./poisson --mode omp --threads 4 --M 400 --N 600 --tol 1e-8 --output solution400.csv

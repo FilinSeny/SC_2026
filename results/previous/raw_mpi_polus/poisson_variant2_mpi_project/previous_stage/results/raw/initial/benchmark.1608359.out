@@ -1,0 +1,458 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1608359: <UB -J poisson_benchmark;#BSUB -q normal;#BSUB -n 16;#BSUB -W 00:30;#BSUB -R "span[hosts=1]";#BSUB -o benchmark.%J.out;#BSUB -e benchmark.%J.err; export OMP_DYNAMIC=FALSE;export OMP_NUM_THREADS=16; for grid in "400 600" "800 1200"; do;    read M N <<< "$grid";     for threads in 1 2 4 8 16; do;        for rep in 1 2 3; do;            echo "GRID=$M x $N THREADS=$threads REP=$rep";             ./poisson --mode omp \;                --threads "$threads" \;                --M "$M" --N "$N" \;                --tol 1e-8 \;                --output /dev/null;        done;    done;done> in cluster <MSUCluster> Done
+
+Job <UB -J poisson_benchmark;#BSUB -q normal;#BSUB -n 16;#BSUB -W 00:30;#BSUB -R "span[hosts=1]";#BSUB -o benchmark.%J.out;#BSUB -e benchmark.%J.err; export OMP_DYNAMIC=FALSE;export OMP_NUM_THREADS=16; for grid in "400 600" "800 1200"; do;    read M N <<< "$grid";     for threads in 1 2 4 8 16; do;        for rep in 1 2 3; do;            echo "GRID=$M x $N THREADS=$threads REP=$rep";             ./poisson --mode omp \;                --threads "$threads" \;                --M "$M" --N "$N" \;                --tol 1e-8 \;                --output /dev/null;        done;    done;done> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Thu Oct 29 16:24:18 2026
+Job was executed on host(s) <16*polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <normal>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Thu Oct 29 16:24:18 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_cpp11> was used as the working directory.
+Started at Thu Oct 29 16:24:18 2026
+Terminated at Thu Oct 29 16:27:11 2026
+Results reported at Thu Oct 29 16:27:11 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+UB -J poisson_benchmark
+#BSUB -q normal
+#BSUB -n 16
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -o benchmark.%J.out
+#BSUB -e benchmark.%J.err
+
+export OMP_DYNAMIC=FALSE
+export OMP_NUM_THREADS=16
+
+for grid in "400 600" "800 1200"; do
+    read M N <<< "$grid"
+
+    for threads in 1 2 4 8 16; do
+        for rep in 1 2 3; do
+            echo "GRID=$M x $N THREADS=$threads REP=$rep"
+
+            ./poisson --mode omp \
+                --threads "$threads" \
+                --M "$M" --N "$N" \
+                --tol 1e-8 \
+                --output /dev/null
+        done
+    done
+done
+
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   354.30 sec.
+    Max Memory :                                 72 MB
+    Average Memory :                             47.30 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                20
+    Run time :                                   172 sec.
+    Turnaround time :                            173 sec.
+
+The output (if any) follows:
+
+GRID=400 x 600 THREADS=1 REP=1
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 1
+PCG iterations: 438
+Step norm (E): 9.77581710951e-09
+Relative true residual: 1.39673212308e-12
+Solver time (s): 1.165553133
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=1 REP=2
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 1
+PCG iterations: 438
+Step norm (E): 9.77581710951e-09
+Relative true residual: 1.39673212308e-12
+Solver time (s): 1.17118164245
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=1 REP=3
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 1
+PCG iterations: 438
+Step norm (E): 9.77581710951e-09
+Relative true residual: 1.39673212308e-12
+Solver time (s): 1.18291844893
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=2 REP=1
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 2
+PCG iterations: 438
+Step norm (E): 9.77581710949e-09
+Relative true residual: 1.39673169929e-12
+Solver time (s): 0.616448260844
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=2 REP=2
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 2
+PCG iterations: 438
+Step norm (E): 9.77581710949e-09
+Relative true residual: 1.39673169929e-12
+Solver time (s): 0.60937240161
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=2 REP=3
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 2
+PCG iterations: 438
+Step norm (E): 9.77581710949e-09
+Relative true residual: 1.39673169929e-12
+Solver time (s): 0.60734941531
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=4 REP=1
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 4
+PCG iterations: 438
+Step norm (E): 9.77581710949e-09
+Relative true residual: 1.39673359014e-12
+Solver time (s): 0.397856790572
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=4 REP=2
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 4
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673351308e-12
+Solver time (s): 0.397968721576
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=4 REP=3
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 4
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673376505e-12
+Solver time (s): 0.401196493767
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=8 REP=1
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 8
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673248603e-12
+Solver time (s): 0.314965171739
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=8 REP=2
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 8
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673255393e-12
+Solver time (s): 0.315304532647
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=8 REP=3
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 8
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673193228e-12
+Solver time (s): 0.315470666625
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=16 REP=1
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 16
+PCG iterations: 438
+Step norm (E): 9.77581710949e-09
+Relative true residual: 1.39673243221e-12
+Solver time (s): 0.294589953497
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=16 REP=2
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 16
+PCG iterations: 438
+Step norm (E): 9.77581710949e-09
+Relative true residual: 1.39673213675e-12
+Solver time (s): 0.295263212174
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 THREADS=16 REP=3
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 16
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673204614e-12
+Solver time (s): 0.307403367944
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=1 REP=1
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 1
+PCG iterations: 851
+Step norm (E): 9.97120138731e-09
+Relative true residual: 2.51087262946e-13
+Solver time (s): 9.95325991418
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=1 REP=2
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 1
+PCG iterations: 851
+Step norm (E): 9.97120138731e-09
+Relative true residual: 2.51087262946e-13
+Solver time (s): 10.0241725175
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=1 REP=3
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 1
+PCG iterations: 851
+Step norm (E): 9.97120138731e-09
+Relative true residual: 2.51087262946e-13
+Solver time (s): 10.2196876248
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=2 REP=1
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 2
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087648081e-13
+Solver time (s): 6.81697639264
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=2 REP=2
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 2
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087648081e-13
+Solver time (s): 6.86380422767
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=2 REP=3
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 2
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087648081e-13
+Solver time (s): 6.820536118
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=4 REP=1
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 4
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087631996e-13
+Solver time (s): 2.94732037652
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=4 REP=2
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 4
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087662852e-13
+Solver time (s): 3.00248449948
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=4 REP=3
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 4
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087862996e-13
+Solver time (s): 2.9433994405
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=8 REP=1
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 8
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087723733e-13
+Solver time (s): 2.26552940905
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=8 REP=2
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 8
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087770149e-13
+Solver time (s): 2.25642303377
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=8 REP=3
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 8
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087817471e-13
+Solver time (s): 2.31903054379
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=16 REP=1
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 16
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51088014764e-13
+Solver time (s): 2.10231102351
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=16 REP=2
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 16
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51088071377e-13
+Solver time (s): 1.95297413878
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 THREADS=16 REP=3
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: omp
+Threads: 16
+PCG iterations: 851
+Step norm (E): 9.97120138733e-09
+Relative true residual: 2.51087940502e-13
+Solver time (s): 2.1727554379
+Converged by step criterion: yes
+CSV: /dev/null
+
+
+PS:
+
+Read file <benchmark.1608359.err> for stderr output of this job.
+

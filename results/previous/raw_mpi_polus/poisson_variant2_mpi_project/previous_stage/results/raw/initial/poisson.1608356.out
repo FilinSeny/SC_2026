@@ -1,0 +1,68 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1608356: <UB -J poisson_test;#BSUB -q short;#BSUB -n 4;#BSUB -W 00:15;#BSUB -R "span[hosts=1]";#BSUB -o poisson.%J.out;#BSUB -e poisson.%J.err; export OMP_NUM_THREADS=4;export OMP_DYNAMIC=FALSE; ./poisson --mode omp --threads 4 \;    --M 400 --N 600 \;    --tol 1e-8 \;    --output /dev/null> in cluster <MSUCluster> Done
+
+Job <UB -J poisson_test;#BSUB -q short;#BSUB -n 4;#BSUB -W 00:15;#BSUB -R "span[hosts=1]";#BSUB -o poisson.%J.out;#BSUB -e poisson.%J.err; export OMP_NUM_THREADS=4;export OMP_DYNAMIC=FALSE; ./poisson --mode omp --threads 4 \;    --M 400 --N 600 \;    --tol 1e-8 \;    --output /dev/null> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Thu Oct 29 16:20:00 2026
+Job was executed on host(s) <4*polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Thu Oct 29 16:20:01 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_cpp11> was used as the working directory.
+Started at Thu Oct 29 16:20:01 2026
+Terminated at Thu Oct 29 16:20:04 2026
+Results reported at Thu Oct 29 16:20:04 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+UB -J poisson_test
+#BSUB -q short
+#BSUB -n 4
+#BSUB -W 00:15
+#BSUB -R "span[hosts=1]"
+#BSUB -o poisson.%J.out
+#BSUB -e poisson.%J.err
+
+export OMP_NUM_THREADS=4
+export OMP_DYNAMIC=FALSE
+
+./poisson --mode omp --threads 4 \
+    --M 400 --N 600 \
+    --tol 1e-8 \
+    --output /dev/null
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   2.93 sec.
+    Max Memory :                                 15 MB
+    Average Memory :                             10.33 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                8
+    Run time :                                   2 sec.
+    Turnaround time :                            4 sec.
+
+The output (if any) follows:
+
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: omp
+Threads: 4
+PCG iterations: 438
+Step norm (E): 9.7758171095e-09
+Relative true residual: 1.39673378063e-12
+Solver time (s): 0.39913056232
+Converged by step criterion: yes
+CSV: /dev/null
+
+
+PS:
+
+Read file <poisson.1608356.err> for stderr output of this job.
+

@@ -1,0 +1,7 @@
+Local CPU-only integration smoke test (2026-12-14).
+MPI implementation was compiled with a minimal single-rank MPI stub; this is NOT a real multi-rank test.
+Grid: 80x80; tolerance: 1e-8.
+SEQ PCG: 68 iterations, relative true residual: 2.63666249741e-11.
+MPI(1) PCG: 68 iterations, relative true residual: 2.63666246795e-11.
+Compared all 6561 grid points; max abs error: 5.551115123125783e-16; RMS: 3.679755260287326e-17.
+CUDA cannot be compiled or executed in the current environment; validate nvcc on Polus.

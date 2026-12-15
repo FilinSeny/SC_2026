@@ -1,0 +1,16 @@
+#!/bin/bash
+#BSUB -J poisson_32
+#BSUB -q normal
+#BSUB -n 32
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+#BSUB -o omp32.%J.out
+#BSUB -e omp32.%J.err
+
+set -e
+export OMP_DYNAMIC=FALSE
+export OMP_NUM_THREADS=32
+for rep in 1 2 3; do
+    echo "GRID=800 x 1200 MODE=omp THREADS=32 REP=$rep"
+    ./poisson --mode omp --threads 32 --M 800 --N 1200 --tol 1e-8 --output /dev/null
+done

@@ -1,0 +1,16 @@
+#!/bin/bash
+#BSUB -J poisson_mpi_test
+#BSUB -q normal
+#BSUB -n 4
+#BSUB -W 00:20
+#BSUB -R "span[hosts=1]"
+#BSUB -o mpi_test.%J.out
+#BSUB -e mpi_test.%J.err
+module load OpenMPI/4.0.2
+set -e
+cd "$LS_SUBCWD"
+export OMP_NUM_THREADS=1
+for p in 1 2 4; do
+    echo "MPI TEST ranks=$p"
+    mpirun -np "$p" ./poisson --mode mpi --M 80 --N 80 --tol 1e-8 --output "mpi_80_p${p}.csv"
+done

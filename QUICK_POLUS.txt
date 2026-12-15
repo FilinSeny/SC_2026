@@ -1,0 +1,55 @@
+АРТЕМОВ АРСЕНИЙ — ВАРИАНТ 2 — СЕРИЯ ПО Task_GPU_2026.docx
+
+1) На локальном компьютере:
+scp Artemov_Arseniy_v2_GPU2026_REWORK.zip edu-cmc-skmodel26-618-2-01@polus.hpc.cs.msu.ru:~/
+
+2) На Polus:
+cd ~
+unzip -o Artemov_Arseniy_v2_GPU2026_REWORK.zip
+cd Artemov_GPU2026_compliance
+module unload SpectrumMPI/10.1.0 2>/dev/null || true
+module load OpenMPI/4.0.0
+make clean
+make ARCH=sm_35 HOST_COMP=mpicc all
+# Если сборка sm_35 успешна — пересобрать под P100:
+make clean
+make ARCH=sm_60 HOST_COMP=mpicc all
+
+3) Сначала маленькая проверка:
+bash scripts/submit_gpu2026.sh --checks
+bjobs -a
+python3 scripts/collect_gpu2026.py "$(cat last_gpu2026_run.txt)"
+python3 scripts/compare_checks.py "$(cat last_gpu2026_run.txt)"
+# Не продолжать без успешных 1-GPU и 2-GPU и малой ошибки относительно CPU.
+
+4) Контроль сходимости 800×1200:
+bash scripts/submit_gpu2026.sh --accuracy
+# после завершения — collect и compare_checks
+
+5) Дозаполнить обязательную таблицу № 3 MPI+OpenMP:
+REPEATS=3 bash scripts/submit_gpu2026.sh --stage3
+# после завершения — collect, скачать архив; stage3_table.csv
+
+6) Подбор размера большой сетки: для P100 память смотреть по nvidia-smi.
+python3 scripts/choose_grid.py --free-gib 15.0 --fraction 0.75
+BIG_M=12000 BIG_N=18000 STEPS=60 bash scripts/submit_gpu2026.sh --probe
+# После завершения измерить полное время (включая инициализацию)
+# Если более 3–5 мин или ошибка cudaMalloc, уменьшить размеры.
+
+7) СРАВНЕНИЕ ВСЕХ ПЯТИ РЕЖИМОВ:
+BIG_M=12000 BIG_N=18000 STEPS=60 REPEATS=3 bash scripts/submit_gpu2026.sh --full
+# 30 заданий; из-за квоты short может быть 4 RUN и прочие PEND.
+bjobs -a
+python3 scripts/collect_gpu2026.py "$(cat last_gpu2026_full.txt)"
+python3 scripts/plot_gpu2026.py "$(cat last_gpu2026_full.txt)"
+
+8) Сохранить артефакты каждого запуска. Найти все архивы:
+ls -lh run_records/polus_gpu2026_*.tar.gz
+
+9) На ЛОКАЛЬНОМ компьютере (не в SSH) скачать:
+scp 'edu-cmc-skmodel26-618-2-01@polus.hpc.cs.msu.ru:~/Artemov_GPU2026_compliance/run_records/polus_gpu2026_*.tar.gz' .
+
+10) Прикрепить эти архивы в чат: по данным завершить отчёт и проверить все 11 пунктов.
+
+ВНИМАНИЕ: новая CUDA-версия не проверена на P100; возможны дополнительные
+ошибки nvcc/LSF или несходимость. Ни один новый GPU-замер не выдается за готовый.

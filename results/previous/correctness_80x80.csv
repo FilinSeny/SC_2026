@@ -1,0 +1,3 @@
+M,N,GPU,iterations,solver_seconds,relative_true_residual,max_abs_difference_vs_cpu,result
+80,80,1,68,0.006236458,2.63666280295e-11,8.88178419700125e-16,VERIFIED
+80,80,2,68,0.010773884,2.6366627873e-11,8.88178419700125e-16,VERIFIED

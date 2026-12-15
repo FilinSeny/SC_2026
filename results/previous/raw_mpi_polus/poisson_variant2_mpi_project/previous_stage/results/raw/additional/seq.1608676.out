@@ -1,0 +1,137 @@
+Sender: LSF System <lsfadmin@polus-c3-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1608676: <poisson_seq> in cluster <MSUCluster> Done
+
+Job <poisson_seq> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Thu Oct 29 19:57:04 2026
+Job was executed on host(s) <polus-c3-ib.bmc.hpc.cs.msu.ru>, in queue <normal>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Thu Oct 29 19:57:05 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/poisson_variant2_extra_experiments> was used as the working directory.
+Started at Thu Oct 29 19:57:05 2026
+Terminated at Thu Oct 29 19:58:47 2026
+Results reported at Thu Oct 29 19:58:47 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J poisson_seq
+#BSUB -q normal
+#BSUB -n 1
+#BSUB -W 00:30
+#BSUB -o seq.%J.out
+#BSUB -e seq.%J.err
+
+set -e
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+for grid in "400 600" "800 1200"; do
+    read M N <<< "$grid"
+    for rep in 1 2 3; do
+        echo "GRID=$M x $N MODE=seq REP=$rep"
+        ./poisson --mode seq --M "$M" --N "$N" --tol 1e-8 --output /dev/null
+    done
+done
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   100.81 sec.
+    Max Memory :                                 72 MB
+    Average Memory :                             48.65 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                5
+    Run time :                                   101 sec.
+    Turnaround time :                            103 sec.
+
+The output (if any) follows:
+
+GRID=400 x 600 MODE=seq REP=1
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: seq
+Threads: 1
+PCG iterations: 438
+Step norm (E): 9.77581710951e-09
+Relative true residual: 1.39673212308e-12
+Solver time (s): 2.24497375172
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 MODE=seq REP=2
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: seq
+Threads: 1
+PCG iterations: 438
+Step norm (E): 9.77581710951e-09
+Relative true residual: 1.39673212308e-12
+Solver time (s): 2.24756694026
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=400 x 600 MODE=seq REP=3
+Variant: 2
+Grid: 400 x 600
+hx: 0.0075 hy: 0.00333333333333 epsilon: 5.625e-05
+Unknowns: 239001
+Mode: seq
+Threads: 1
+PCG iterations: 438
+Step norm (E): 9.77581710951e-09
+Relative true residual: 1.39673212308e-12
+Solver time (s): 2.28460364044
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 MODE=seq REP=1
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: seq
+Threads: 1
+PCG iterations: 851
+Step norm (E): 9.97120138731e-09
+Relative true residual: 2.51087262946e-13
+Solver time (s): 18.6247016247
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 MODE=seq REP=2
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: seq
+Threads: 1
+PCG iterations: 851
+Step norm (E): 9.97120138731e-09
+Relative true residual: 2.51087262946e-13
+Solver time (s): 18.6986698816
+Converged by step criterion: yes
+CSV: /dev/null
+GRID=800 x 1200 MODE=seq REP=3
+Variant: 2
+Grid: 800 x 1200
+hx: 0.00375 hy: 0.00166666666667 epsilon: 1.40625e-05
+Unknowns: 958001
+Mode: seq
+Threads: 1
+PCG iterations: 851
+Step norm (E): 9.97120138731e-09
+Relative true residual: 2.51087262946e-13
+Solver time (s): 18.5835705101
+Converged by step criterion: yes
+CSV: /dev/null
+
+
+PS:
+
+Read file <seq.1608676.err> for stderr output of this job.
+

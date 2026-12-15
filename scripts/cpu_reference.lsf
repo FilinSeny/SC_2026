@@ -1,0 +1,12 @@
+#!/bin/bash
+#BSUB -J v2_cuda_cpu_reference
+#BSUB -q short
+#BSUB -n 1
+#BSUB -W 00:15
+#BSUB -o cpu_reference.%J.out
+#BSUB -e cpu_reference.%J.err
+set -e
+cd "$LS_SUBCWD"
+export OMP_NUM_THREADS=1
+./cpu_reference/poisson_local --mode seq --M 80 --N 80 --tol 1e-8 --output cpu_reference/seq80.csv
+./cpu_reference/poisson_local --mode seq --M 81 --N 79 --tol 1e-8 --output cpu_reference/seq81x79.csv
