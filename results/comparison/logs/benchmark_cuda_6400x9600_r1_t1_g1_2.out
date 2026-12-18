@@ -1,0 +1,83 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1659054: <benchmark_cuda_6400x9600_r1_t1_g1_2> in cluster <MSUCluster> Done
+
+Job <benchmark_cuda_6400x9600_r1_t1_g1_2> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 13:05:41 2026
+Job was executed on host(s) <polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 13:06:00 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated> was used as the working directory.
+Started at Tue Dec 15 13:06:00 2026
+Terminated at Tue Dec 15 13:06:10 2026
+Results reported at Tue Dec 15 13:06:10 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J benchmark_cuda_6400x9600_r1_t1_g1_2
+#BSUB -q short
+#BSUB -n 1
+#BSUB -W 00:25
+#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_cuda_6400x9600_r1_t1_g1_2.out
+#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_cuda_6400x9600_r1_t1_g1_2.err
+#BSUB -gpu "num=1:mode=exclusive_process"
+set -e
+cd '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated'
+module unload SpectrumMPI/10.1.0 2>/dev/null || true
+module load OpenMPI/4.0.0
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+export LD_LIBRARY_PATH=/usr/local/cuda-10.2/lib64:${LD_LIBRARY_PATH:-}
+echo "TASK_KIND=benchmark MODE=cuda STEPS=60 GPU=1 CPU_RANKS=1 THREADS=1"
+echo "LSB_HOSTS=${LSB_HOSTS:-unknown}"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
+if command -v nvidia-smi >/dev/null && [ '1' -gt 0 ]; then nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv,noheader; fi
+mpirun -np 1 '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/poisson_cuda' --mode cuda --px 1 --py 1 --M 6400 --N 9600 --tol 1e-8 --output none --probe 60
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   8.64 sec.
+    Max Memory :                                 2451 MB
+    Average Memory :                             1839.00 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              5
+    Max Threads :                                15
+    Run time :                                   10 sec.
+    Turnaround time :                            29 sec.
+
+The output (if any) follows:
+
+TASK_KIND=benchmark MODE=cuda STEPS=60 GPU=1 CPU_RANKS=1 THREADS=1
+LSB_HOSTS=polus-c4-ib.bmc.hpc.cs.msu.ru
+CUDA_VISIBLE_DEVICES=0
+0, Tesla P100-SXM2-16GB, 16280 MiB, 16270 MiB
+1, Tesla P100-SXM2-16GB, 16280 MiB, 16270 MiB
+Variant: 2
+Grid: 6400 x 9600
+Mode: cuda
+MPI ranks: 1
+GPUs: 1
+PCG iterations: 60
+Step norm (E): 0.00097103260102
+Relative true residual: 3.02798180516e-10
+Solver time (s): 0.948115102
+Converged by step criterion: no
+CSV: none
+Probe completed: yes
+Million node updates/s: 3887.12304258
+TIMING_CSV_HEADER: mode,M,N,ranks,iterations,solver_s,kernel_start_s,kernel_apply_s,kernel_update_s,kernel_direction_s,kernel_reduction_s,kernel_faces_s,gpu_h2d_s,gpu_d2h_s,mpi_halo_s,mpi_allreduce_s,cpu_assembly_s,gpu_allocation_initialization_s,csv_output_s,mpi_init_s,relative_true_residual,converged
+TIMING_CSV_DATA: cuda,6400,9600,1,60,0.948115102,0.00382031,0.175854401,0.32507527,0.215218291,0.231899315,0,0.202132665,0.145563592,0,6.77149999984e-05,5.220961175,0.210840178,4.21300000042e-06,0.157055583,3.02798180516e-10,0
+MPI finalize rank0 (s): 0.179608145
+Total program rank0 (s): 8.596156765
+
+
+PS:
+
+Read file </home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_cuda_6400x9600_r1_t1_g1_2.err> for stderr output of this job.
+

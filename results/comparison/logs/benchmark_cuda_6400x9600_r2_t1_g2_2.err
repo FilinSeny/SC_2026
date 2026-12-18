@@ -1,0 +1,2 @@
+GPU rank=GPU rank=1 device=1 model=Tesla P100-SXM2-16GB pci=0006:01:00.0 free_gib=15.642 total_gib=15.8993
+0 device=0 model=Tesla P100-SXM2-16GB pci=0002:01:00.0 free_gib=15.642 total_gib=15.8993

@@ -1,0 +1,101 @@
+Sender: LSF System <lsfadmin@polus-c2-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1659038: <benchmark_hybrid_800x1200_r20_t8_g0_2> in cluster <MSUCluster> Done
+
+Job <benchmark_hybrid_800x1200_r20_t8_g0_2> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 13:05:41 2026
+Job was executed on host(s) <20*polus-c2-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 13:05:57 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated> was used as the working directory.
+Started at Tue Dec 15 13:05:57 2026
+Terminated at Tue Dec 15 13:06:02 2026
+Results reported at Tue Dec 15 13:06:02 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J benchmark_hybrid_800x1200_r20_t8_g0_2
+#BSUB -q short
+#BSUB -n 20
+#BSUB -W 00:25
+#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_hybrid_800x1200_r20_t8_g0_2.out
+#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_hybrid_800x1200_r20_t8_g0_2.err
+#BSUB -R "span[ptile=20]"
+set -e
+cd '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated'
+module unload SpectrumMPI/10.1.0 2>/dev/null || true
+module load OpenMPI/4.0.0
+export OMP_NUM_THREADS=8
+export OMP_DYNAMIC=FALSE
+export LD_LIBRARY_PATH=/usr/local/cuda-10.2/lib64:${LD_LIBRARY_PATH:-}
+echo "TASK_KIND=benchmark MODE=hybrid STEPS=60 GPU=0 CPU_RANKS=20 THREADS=8"
+echo "LSB_HOSTS=${LSB_HOSTS:-unknown}"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
+if command -v nvidia-smi >/dev/null && [ '0' -gt 0 ]; then nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv,noheader; fi
+mpirun -np 20 '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/cpu_reference/poisson' --mode hybrid --threads 8 --M 800 --N 1200 --tol 1e-8 --output none --fixed-steps 60
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   111.77 sec.
+    Max Memory :                                 1662 MB
+    Average Memory :                             1109.33 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              24
+    Max Threads :                                229
+    Run time :                                   7 sec.
+    Turnaround time :                            21 sec.
+
+The output (if any) follows:
+
+TASK_KIND=benchmark MODE=hybrid STEPS=60 GPU=0 CPU_RANKS=20 THREADS=8
+LSB_HOSTS=polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru polus-c2-ib.bmc.hpc.cs.msu.ru
+CUDA_VISIBLE_DEVICES=unset
+MPI decomposition: 4 x 5
+Rank 0 i=1 j=1 nx=200 ny=240
+Rank 1 i=1 j=241 nx=200 ny=240
+Rank 2 i=1 j=481 nx=200 ny=240
+Rank 3 i=1 j=721 nx=200 ny=240
+Rank 4 i=1 j=961 nx=200 ny=239
+Rank 5 i=201 j=1 nx=200 ny=240
+Rank 6 i=201 j=241 nx=200 ny=240
+Rank 7 i=201 j=481 nx=200 ny=240
+Rank 8 i=201 j=721 nx=200 ny=240
+Rank 9 i=201 j=961 nx=200 ny=239
+Rank 10 i=401 j=1 nx=200 ny=240
+Rank 11 i=401 j=241 nx=200 ny=240
+Rank 12 i=401 j=481 nx=200 ny=240
+Rank 13 i=401 j=721 nx=200 ny=240
+Rank 14 i=401 j=961 nx=200 ny=239
+Rank 15 i=601 j=1 nx=199 ny=240
+Rank 16 i=601 j=241 nx=199 ny=240
+Rank 17 i=601 j=481 nx=199 ny=240
+Rank 18 i=601 j=721 nx=199 ny=240
+Rank 19 i=601 j=961 nx=199 ny=239
+Variant: 2
+Grid: 800 x 1200
+Mode: hybrid
+MPI ranks: 20
+OpenMP threads per rank: 8
+PCG iterations: 60
+Step norm (E): 0.00262040935338
+Relative true residual: 5.66965605758e-08
+Solver time (s): 1.692300014
+Converged by step criterion: no
+CSV: none
+TIMING_CSV_HEADER: mode,M,N,ranks,threads,iterations,total_s,solver_s,assembly_s,apply_s,dot_s,vector_init_s,vector_update_s,direction_s,io_s,mpi_halo_s,mpi_allreduce_s,gpu_h2d_s,gpu_d2h_s,mpi_init_s,relative_true_residual,converged
+TIMING_CSV_DATA: hybrid,800,1200,20,8,60,1.733089277,1.692300014,0.006987467,0.240483233,0.700250222,0.003357088,0.235148803,0.458008306,1.61100000007e-06,0.224682213,1.671946353,0,0,0.248367825,5.66965605758e-08,0
+Fixed steps complete: yes
+MPI finalize rank0 (s): 0.51351533
+Total program rank0 (s): 2.495110914
+
+
+PS:
+
+Read file </home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_hybrid_800x1200_r20_t8_g0_2.err> for stderr output of this job.
+

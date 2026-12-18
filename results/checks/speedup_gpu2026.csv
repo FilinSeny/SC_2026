@@ -1,0 +1,1 @@
+M,N,mode,GPUs,steps,samples,median_solver_s,seq_baseline_s,speedup_vs_original_seq,cpu_core_efficiency,gpu_efficiency_note

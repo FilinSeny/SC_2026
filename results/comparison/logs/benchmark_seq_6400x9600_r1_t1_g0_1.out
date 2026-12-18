@@ -1,0 +1,78 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1659046: <benchmark_seq_6400x9600_r1_t1_g0_1> in cluster <MSUCluster> Done
+
+Job <benchmark_seq_6400x9600_r1_t1_g0_1> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 13:05:41 2026
+Job was executed on host(s) <polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 13:05:49 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated> was used as the working directory.
+Started at Tue Dec 15 13:05:49 2026
+Terminated at Tue Dec 15 13:07:16 2026
+Results reported at Tue Dec 15 13:07:16 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J benchmark_seq_6400x9600_r1_t1_g0_1
+#BSUB -q short
+#BSUB -n 1
+#BSUB -W 00:25
+#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_seq_6400x9600_r1_t1_g0_1.out
+#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_seq_6400x9600_r1_t1_g0_1.err
+set -e
+cd '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated'
+module unload SpectrumMPI/10.1.0 2>/dev/null || true
+module load OpenMPI/4.0.0
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+export LD_LIBRARY_PATH=/usr/local/cuda-10.2/lib64:${LD_LIBRARY_PATH:-}
+echo "TASK_KIND=benchmark MODE=seq STEPS=60 GPU=0 CPU_RANKS=1 THREADS=1"
+echo "LSB_HOSTS=${LSB_HOSTS:-unknown}"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
+if command -v nvidia-smi >/dev/null && [ '0' -gt 0 ]; then nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv,noheader; fi
+'/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/cpu_reference/poisson_local' --mode seq --M 6400 --N 9600 --tol 1e-8 --output none --fixed-steps 60
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   86.90 sec.
+    Max Memory :                                 4225 MB
+    Average Memory :                             3900.31 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                5
+    Run time :                                   88 sec.
+    Turnaround time :                            95 sec.
+
+The output (if any) follows:
+
+TASK_KIND=benchmark MODE=seq STEPS=60 GPU=0 CPU_RANKS=1 THREADS=1
+LSB_HOSTS=polus-c4-ib.bmc.hpc.cs.msu.ru
+CUDA_VISIBLE_DEVICES=unset
+Variant: 2
+Grid: 6400 x 9600
+hx: 0.00046875 hy: 0.000208333333333 epsilon: 2.197265625e-07
+Unknowns: 61424001
+Mode: seq
+Threads: 1
+PCG iterations: 60
+Step norm (E): 0.000971032595277
+Relative true residual: 3.02798127473e-10
+Solver time (s): 80.0476019736
+Converged by step criterion: no
+CSV: none
+TIMING_CSV_HEADER: mode,M,N,ranks,threads,iterations,total_s,solver_s,assembly_s,apply_s,dot_s,vector_init_s,vector_update_s,direction_s,io_s,mpi_halo_s,mpi_allreduce_s,gpu_h2d_s,gpu_d2h_s,relative_true_residual,converged
+TIMING_CSV_DATA: seq,6400,9600,1,1,60,86.7246801667,80.0476019736,4.80038254708,17.2350410987,33.0624096524,0.14569995366,16.587311592,13.9829754513,3.92273068428e-06,0,0,0,0,3.02798127473e-10,0
+Fixed steps complete: yes
+
+
+PS:
+
+Read file </home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_130541_65864/logs/benchmark_seq_6400x9600_r1_t1_g0_1.err> for stderr output of this job.
+

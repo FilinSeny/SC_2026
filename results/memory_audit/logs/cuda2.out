@@ -1,0 +1,17 @@
+Variant: 2
+Grid: 12000 x 18000
+Mode: cuda
+MPI ranks: 2
+GPUs: 2
+PCG iterations: 60
+Step norm (E): 0.000709472577394
+Relative true residual: 5.75310470764e-11
+Solver time (s): 1.693693458
+Converged by step criterion: no
+CSV: none
+Probe completed: yes
+Million node updates/s: 7650.85322777
+TIMING_CSV_HEADER: mode,M,N,ranks,iterations,solver_s,kernel_start_s,kernel_apply_s,kernel_update_s,kernel_direction_s,kernel_reduction_s,kernel_faces_s,gpu_h2d_s,gpu_d2h_s,mpi_halo_s,mpi_allreduce_s,cpu_assembly_s,gpu_allocation_initialization_s,csv_output_s,mpi_init_s,relative_true_residual,converged
+TIMING_CSV_DATA: cuda,12000,18000,2,60,1.693693458,0.006699792,0.308537246,0.570387997,0.378383245,0.424442389,0.00507568400001,0.443993498,0.299634021,0.012300785,0.012979232,14.263230263,0.461041864,7.78699999771e-06,0.180752358,5.75310470764e-11,0
+MPI finalize rank0 (s): 0.330612267
+Total program rank0 (s): 20.983726156

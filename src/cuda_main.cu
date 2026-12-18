@@ -132,7 +132,7 @@ public:
     Timings timers;
     Solver(mpi_solver::Domain& domain):d(domain),
       grid{domain.nx,domain.ny,domain.ny+2,1.0/(domain.hx*domain.hx),1.0/(domain.hy*domain.hy)},
-      blocks(std::min<int>(BLOCKS_MAX,(domain.nx*domain.ny+THREADS-1)/THREADS)),
+      blocks((domain.nx*domain.ny+THREADS-1)/THREADS),
       redblocks(std::min<int>(BLOCKS_MAX,(domain.nx*domain.ny+REDUCE_THREADS-1)/REDUCE_THREADS)),
       faceblocks((2*(domain.nx+domain.ny)+THREADS-1)/THREADS),
       q(domain.Q.size()),rhs(domain.Q.size()),inv(domain.Q.size()),w(domain.Q.size()),

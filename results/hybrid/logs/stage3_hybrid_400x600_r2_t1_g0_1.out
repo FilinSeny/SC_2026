@@ -1,0 +1,81 @@
+Sender: LSF System <lsfadmin@polus-c3-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1658998: <stage3_hybrid_400x600_r2_t1_g0_1> in cluster <MSUCluster> Done
+
+Job <stage3_hybrid_400x600_r2_t1_g0_1> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 12:56:10 2026
+Job was executed on host(s) <2*polus-c3-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-618-2-01> in cluster <MSUCluster> at Tue Dec 15 12:56:10 2026
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated> was used as the working directory.
+Started at Tue Dec 15 12:56:10 2026
+Terminated at Tue Dec 15 12:56:12 2026
+Results reported at Tue Dec 15 12:56:12 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J stage3_hybrid_400x600_r2_t1_g0_1
+#BSUB -q short
+#BSUB -n 2
+#BSUB -W 00:25
+#BSUB -o /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_125610_58156/logs/stage3_hybrid_400x600_r2_t1_g0_1.out
+#BSUB -e /home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_125610_58156/logs/stage3_hybrid_400x600_r2_t1_g0_1.err
+set -e
+cd '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated'
+module unload SpectrumMPI/10.1.0 2>/dev/null || true
+module load OpenMPI/4.0.0
+export OMP_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+export LD_LIBRARY_PATH=/usr/local/cuda-10.2/lib64:${LD_LIBRARY_PATH:-}
+echo "TASK_KIND=stage3 MODE=hybrid STEPS=0 GPU=0 CPU_RANKS=2 THREADS=1"
+echo "LSB_HOSTS=${LSB_HOSTS:-unknown}"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
+if command -v nvidia-smi >/dev/null && [ '0' -gt 0 ]; then nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv,noheader; fi
+mpirun -np 2 '/home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/cpu_reference/poisson' --mode hybrid --threads 1 --M 400 --N 600 --tol 1e-8 --output none
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   3.75 sec.
+    Max Memory :                                 188 MB
+    Average Memory :                             125.67 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                17
+    Run time :                                   2 sec.
+    Turnaround time :                            2 sec.
+
+The output (if any) follows:
+
+TASK_KIND=stage3 MODE=hybrid STEPS=0 GPU=0 CPU_RANKS=2 THREADS=1
+LSB_HOSTS=polus-c3-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru
+CUDA_VISIBLE_DEVICES=unset
+MPI decomposition: 1 x 2
+Rank 0 i=1 j=1 nx=399 ny=300
+Rank 1 i=1 j=301 nx=399 ny=299
+Variant: 2
+Grid: 400 x 600
+Mode: hybrid
+MPI ranks: 2
+OpenMP threads per rank: 1
+PCG iterations: 438
+Step norm (E): 9.77571016276e-09
+Relative true residual: 1.39654138449e-12
+Solver time (s): 1.594007693
+Converged by step criterion: yes
+CSV: none
+TIMING_CSV_HEADER: mode,M,N,ranks,threads,iterations,total_s,solver_s,assembly_s,apply_s,dot_s,vector_init_s,vector_update_s,direction_s,io_s,mpi_halo_s,mpi_allreduce_s,gpu_h2d_s,gpu_d2h_s,mpi_init_s,relative_true_residual,converged
+TIMING_CSV_DATA: hybrid,400,600,2,1,438,1.624067493,1.594007693,0.019339648,0.320437165,0.514598051,0.000376959,0.378292739,0.304414808,2.48600000008e-06,0.052302229,0.118060005,0,0,0.170424107,1.39654138449e-12,1
+MPI finalize rank0 (s): 0.182671646
+Total program rank0 (s): 1.977306175
+
+
+PS:
+
+Read file </home_edu/edu-cmc-skmodel26-618-2/edu-cmc-skmodel26-618-2-01/Artemov_Arseniy_v2_MPI_OpenMP_CUDA_integrated/run_records/gpu2026_20261215_125610_58156/logs/stage3_hybrid_400x600_r2_t1_g0_1.err> for stderr output of this job.
+

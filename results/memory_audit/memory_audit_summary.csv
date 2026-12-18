@@ -1,0 +1,5 @@
+phase,gpu_index,gpu_uuid,samples,total_mib,baseline_used_mib,peak_used_mib,peak_percent_of_total,peak_increase_mib,wall_time_s,total_program_rank0_s,solver_time_s,iterations,exit_code,sampled_memory_not_guaranteed_true_peak
+cuda1,0,GPU-5f859168-5304-6032-bf11-71b7536c0d4d,224,16280.0,10.0,11815.0,72.57,11805.0,38.261671,37.845206263,3.32550036,,0,yes
+cuda1,1,GPU-5bd380ed-5ef1-c013-96a0-bf31354c20e1,224,16280.0,10.0,10.0,0.06,0.0,38.261671,37.845206263,3.32550036,,0,yes
+cuda2,0,GPU-5f859168-5304-6032-bf11-71b7536c0d4d,124,16280.0,10.0,6047.0,37.14,6037.0,21.231477,20.983726156,1.693693458,,0,yes
+cuda2,1,GPU-5bd380ed-5ef1-c013-96a0-bf31354c20e1,124,16280.0,10.0,6047.0,37.14,6037.0,21.231477,20.983726156,1.693693458,,0,yes
